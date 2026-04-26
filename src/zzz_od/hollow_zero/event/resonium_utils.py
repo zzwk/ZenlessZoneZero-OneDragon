@@ -4,6 +4,7 @@ from typing import List
 from one_dragon.base.matcher.match_result import MatchResult
 from one_dragon.utils import cv2_utils, str_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_utils import log
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.hollow_zero.game_data.hollow_zero_resonium import Resonium
 
@@ -16,6 +17,8 @@ def get_to_choose_list(ctx: ZContext, screen: MatLike, target_cn: str, target_lc
     :return: 按钮的位置 + data=对应鸣徽
     """
     result_list: List[MatchResult] = []
+    
+    target_game = gt(target_cn, 'game')
 
     for i in range(1, 4):
         name_area = ctx.screen_loader.get_area('零号空洞-事件', '鸣徽名称-%d' % i)
@@ -25,8 +28,10 @@ def get_to_choose_list(ctx: ZContext, screen: MatLike, target_cn: str, target_lc
 
         confirm_str = ctx.ocr.run_ocr_single_line(cv2_utils.crop_image_only(screen, confirm_area.rect))
         confirm_str = confirm_str.strip()
+        
+        log.info(f'[鸣徽选择] 位置{i} OCR 识别："选择"按钮="{confirm_str}"，鸣徽名称="{name_full_str}"，目标="{target_game}"')
 
-        if not str_utils.find_by_lcs(gt(target_cn, 'game'), confirm_str, percent=target_lcs_percent):
+        if not str_utils.find_by_lcs(target_game, confirm_str, percent=target_lcs_percent):
             continue
 
         r = ctx.withered_domain.data_service.match_resonium_by_ocr_full(name_full_str)

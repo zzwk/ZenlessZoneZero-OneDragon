@@ -3,7 +3,9 @@ import time
 from one_dragon.base.operation.operation_edge import node_from
 from one_dragon.base.operation.operation_node import operation_node
 from one_dragon.base.operation.operation_round_result import OperationRoundResult
+from one_dragon.utils import cv2_utils
 from one_dragon.utils.i18_utils import gt
+from one_dragon.utils.log_utils import log
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.hollow_zero.event import resonium_utils
 from zzz_od.operation.zzz_operation import ZOperation
@@ -23,6 +25,20 @@ class ChooseResonium(ZOperation):
 
     @operation_node(name='选择', is_start_node=True)
     def choose_one(self) -> OperationRoundResult:
+        chase_new = self.ctx.withered_domain.challenge_config.resonium_priority_new
+        log.info(f'【鸣徽选择】追新模式: {"开启" if chase_new else "关闭"}')
+        if chase_new:
+            for i in range(1, 4):
+                new_area = self.ctx.screen_loader.get_area('零号空洞-事件', f'鸣徽NEW-{i}')
+                new_img = cv2_utils.crop_image_only(self.last_screenshot, new_area.rect)
+                new_str = self.ctx.ocr.run_ocr_single_line(new_img)
+                if 'NEW!' in new_str:
+                    select_area = self.ctx.screen_loader.get_area('零号空洞-事件', f'鸣徽选择-{i}')
+                    self.ctx.controller.click(select_area.center)
+                    log.info(f'【鸣徽追新】选择鸣徽 位置{i} NEW!标记检测生效')
+                    return self.round_by_click_area('零号空洞-事件', '空白', success_wait=0.9)
+            log.info('【鸣徽追新】未检测到NEW!标记，回退至优先级选择')
+
         item_list = resonium_utils.get_to_choose_list(self.ctx, self.last_screenshot, '选择')
         if len(item_list) == 0:
             return self.round_retry(status='识别不到选项', wait=0.5)
@@ -36,6 +52,8 @@ class ChooseResonium(ZOperation):
                 return self.round_retry(status='优先级无返回', wait=0.5)
 
         mr = item_list[idx_list[0]]
+        selected = mr.data
+        log.info(f'【鸣徽选择】{selected.category} {selected.name} [{selected.level}]')
         self.ctx.controller.click(mr.center)
         time.sleep(0.1)
         return self.round_by_click_area('零号空洞-事件', '空白', success_wait=0.9)

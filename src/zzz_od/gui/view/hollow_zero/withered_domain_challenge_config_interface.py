@@ -113,6 +113,11 @@ class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
         self.buy_only_priority_opt.value_changed.connect(self._on_buy_only_priority_changed)
         widget.add_widget(self.buy_only_priority_opt)
 
+        self.resonium_priority_new_opt = SwitchSettingCard(icon=FluentIcon.FLAG,
+                                                           title='鸣徽追新', content='优先选择NEW!标记的鸣徽')
+        self.resonium_priority_new_opt.value_changed.connect(self._on_resonium_priority_new_changed)
+        widget.add_widget(self.resonium_priority_new_opt)
+
         self.auto_battle_opt = ComboBoxSettingCard(icon=FluentIcon.GAME, title='自动战斗')
         self.auto_battle_opt.value_changed.connect(self._on_auto_battle_config_changed)
         widget.add_widget(self.auto_battle_opt)
@@ -204,6 +209,7 @@ class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
         for agent_btn in self.agent_btn_list:
             agent_btn.setDisabled(not chosen or is_sample)
         self.buy_only_priority_opt.setDisabled(not chosen or is_sample)
+        self.resonium_priority_new_opt.setDisabled(not chosen or is_sample)
         self.resonium_priority_input.setDisabled(not chosen or is_sample)
         self.event_priority_input.setDisabled(not chosen or is_sample)
 
@@ -227,6 +233,7 @@ class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
                 btn = self.agent_btn_list[i]
                 btn.set_items(agent_opts, agents[i])
             self.buy_only_priority_opt.setValue(self.chosen_config.buy_only_priority)
+            self.resonium_priority_new_opt.setValue(self.chosen_config.resonium_priority_new)
             self.resonium_priority_input.setPlainText(self.chosen_config.resonium_priority_str)
             self.event_priority_input.setPlainText(self.chosen_config.event_priority_str)
 
@@ -364,6 +371,11 @@ class WitheredDomainChallengeConfigInterface(VerticalScrollInterface):
         if self.chosen_config is None:
             return
         self.chosen_config.buy_only_priority = value
+
+    def _on_resonium_priority_new_changed(self, value: bool):
+        if self.chosen_config is None:
+            return
+        self.chosen_config.resonium_priority_new = value
 
     def _on_auto_battle_config_changed(self, index, value) -> None:
         if self.chosen_config is None:

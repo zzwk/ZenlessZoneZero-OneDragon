@@ -3681,10 +3681,10 @@
   - area_name: 鸣徽选择-1
     id_mark: false
     pc_rect:
-    - 456
-    - 774
-    - 636
-    - 824
+    - 506
+    - 796
+    - 585
+    - 835
     text: ''
     lcs_percent: 0.5
     template_sub_dir: ''
@@ -3695,10 +3695,10 @@
   - area_name: 鸣徽选择-2
     id_mark: false
     pc_rect:
-    - 872
-    - 774
-    - 1052
-    - 824
+    - 920
+    - 794
+    - 996
+    - 832
     text: ''
     lcs_percent: 0.5
     template_sub_dir: ''
@@ -3709,10 +3709,52 @@
   - area_name: 鸣徽选择-3
     id_mark: false
     pc_rect:
-    - 1284
-    - 774
-    - 1458
-    - 824
+    - 1340
+    - 793
+    - 1406
+    - 831
+    text: ''
+    lcs_percent: 0.5
+    template_sub_dir: ''
+    template_id: ''
+    template_match_threshold: 0.7
+    color_range: null
+    goto_list: []
+  - area_name: 鸣徽NEW-1
+    id_mark: false
+    pc_rect:
+    - 352
+    - 216
+    - 432
+    - 258
+    text: ''
+    lcs_percent: 0.5
+    template_sub_dir: ''
+    template_id: ''
+    template_match_threshold: 0.7
+    color_range: null
+    goto_list: []
+  - area_name: 鸣徽NEW-2
+    id_mark: false
+    pc_rect:
+    - 763
+    - 212
+    - 855
+    - 255
+    text: ''
+    lcs_percent: 0.5
+    template_sub_dir: ''
+    template_id: ''
+    template_match_threshold: 0.7
+    color_range: null
+    goto_list: []
+  - area_name: 鸣徽NEW-3
+    id_mark: false
+    pc_rect:
+    - 1180
+    - 209
+    - 1271
+    - 252
     text: ''
     lcs_percent: 0.5
     template_sub_dir: ''

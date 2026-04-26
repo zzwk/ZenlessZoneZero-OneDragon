@@ -86,6 +86,14 @@ class HollowZeroChallengeConfig(YamlConfig):
         return '\n'.join(self.resonium_priority)
 
     @property
+    def resonium_priority_new(self) -> bool:
+        return self.get('resonium_priority_new', False)
+
+    @resonium_priority_new.setter
+    def resonium_priority_new(self, new_value: bool):
+        self.update('resonium_priority_new', new_value)
+
+    @property
     def event_priority(self) -> List[str]:
         return self.get('event_priority', [])
 
